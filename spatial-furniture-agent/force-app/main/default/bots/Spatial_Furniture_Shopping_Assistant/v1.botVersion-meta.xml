@@ -1,0 +1,211 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<BotVersion xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>v1</fullName>
+    <articleAnswersGPTEnabled>false</articleAnswersGPTEnabled>
+    <botDialogs>
+        <botSteps>
+            <botMessages>
+                <message>Hi! I&apos;m an AI furniture planning assistant. Tell me your room&apos;s width and length in feet and I&apos;ll help you find furniture that truly fits.</message>
+                <messageIdentifier>a17ac821-d1f2-46d0-9cb6-c8f4df017a23</messageIdentifier>
+            </botMessages>
+            <stepIdentifier>b9c9916e-e466-479d-b397-eb01668c5e57</stepIdentifier>
+            <type>Message</type>
+        </botSteps>
+        <botSteps>
+            <stepIdentifier>87b8d58c-3b06-447a-9114-1641272b891c</stepIdentifier>
+            <type>Wait</type>
+        </botSteps>
+        <developerName>Welcome</developerName>
+        <isPlaceholderDialog>false</isPlaceholderDialog>
+        <label>Welcome</label>
+        <showInFooterMenu>false</showInFooterMenu>
+    </botDialogs>
+    <botDialogs>
+        <botSteps>
+            <botMessages>
+                <message>Sorry, something went wrong on my end. Let me try that again.</message>
+                <messageIdentifier>510a3fa9-520d-4799-8766-addc8761d493</messageIdentifier>
+            </botMessages>
+            <stepIdentifier>d1bef6fc-e084-412a-bfb3-5f0ca47d6503</stepIdentifier>
+            <type>Message</type>
+        </botSteps>
+        <botSteps>
+            <stepIdentifier>7a4e789a-a4d3-4ca2-aaae-7aecfa933107</stepIdentifier>
+            <type>Wait</type>
+        </botSteps>
+        <developerName>Rich_Content_Error_Handling</developerName>
+        <isPlaceholderDialog>false</isPlaceholderDialog>
+        <label>Error Handler</label>
+        <showInFooterMenu>false</showInFooterMenu>
+    </botDialogs>
+    <botDialogs>
+        <botSteps>
+            <conversationSystemMessage>
+                <type>Transfer</type>
+            </conversationSystemMessage>
+            <stepIdentifier>63727c49-f523-4cbf-bed6-1ef17131c2e2</stepIdentifier>
+            <type>SystemMessage</type>
+        </botSteps>
+        <developerName>Transfer_To_Agent</developerName>
+        <isPlaceholderDialog>false</isPlaceholderDialog>
+        <label>Transfer To Agent</label>
+        <showInFooterMenu>false</showInFooterMenu>
+    </botDialogs>
+    <citationsEnabled>false</citationsEnabled>
+    <conversationDefinitionPlanners>
+        <genAiPlannerName>Spatial_Furniture_Shopping_Assistant_v1</genAiPlannerName>
+    </conversationDefinitionPlanners>
+    <conversationSystemDialogs>
+        <dialog>Rich_Content_Error_Handling</dialog>
+        <type>ErrorHandling</type>
+    </conversationSystemDialogs>
+    <conversationVariables>
+        <dataType>Text</dataType>
+        <description>The agent instructions</description>
+        <developerName>AgentScriptInternal_agent_instructions</developerName>
+        <includeInPrompt>false</includeInPrompt>
+        <label>Agent Instructions</label>
+        <visibility>Internal</visibility>
+    </conversationVariables>
+    <conversationVariables>
+        <dataType>Boolean</dataType>
+        <description>True when the last cart summary flagged Tight or Collision items</description>
+        <developerName>cart_has_warnings</developerName>
+        <includeInPrompt>false</includeInPrompt>
+        <label>Cart Has Warnings</label>
+        <visibility>Internal</visibility>
+    </conversationVariables>
+    <conversationVariables>
+        <dataType>Text</dataType>
+        <description>Salesforce Id of the customer&apos;s Room_Design__c record, empty until a room is created</description>
+        <developerName>room_id</developerName>
+        <includeInPrompt>false</includeInPrompt>
+        <label>Room Id</label>
+        <visibility>Internal</visibility>
+    </conversationVariables>
+    <conversationVariables>
+        <dataType>Number</dataType>
+        <description>Room length (Z axis) in feet, 0 until captured</description>
+        <developerName>room_length_ft</developerName>
+        <includeInPrompt>false</includeInPrompt>
+        <label>Room Length Ft</label>
+        <visibility>Internal</visibility>
+    </conversationVariables>
+    <conversationVariables>
+        <dataType>Text</dataType>
+        <description>SKU of the product most recently fit-checked</description>
+        <developerName>last_product_sku</developerName>
+        <includeInPrompt>false</includeInPrompt>
+        <label>Last Product Sku</label>
+        <visibility>Internal</visibility>
+    </conversationVariables>
+    <conversationVariables>
+        <dataType>Boolean</dataType>
+        <description>True after the cart summary has been shown in this conversation</description>
+        <developerName>cart_reviewed</developerName>
+        <includeInPrompt>false</includeInPrompt>
+        <label>Cart Reviewed</label>
+        <visibility>Internal</visibility>
+    </conversationVariables>
+    <conversationVariables>
+        <dataType>Text</dataType>
+        <description>Most recent fit result: Optimal, Tight, or Collision</description>
+        <developerName>last_fit_status</developerName>
+        <includeInPrompt>false</includeInPrompt>
+        <label>Last Fit Status</label>
+        <visibility>Internal</visibility>
+    </conversationVariables>
+    <conversationVariables>
+        <dataType>Text</dataType>
+        <description>Last routed customer intent</description>
+        <developerName>last_intent</developerName>
+        <includeInPrompt>false</includeInPrompt>
+        <label>Last Intent</label>
+        <visibility>Internal</visibility>
+    </conversationVariables>
+    <conversationVariables>
+        <dataType>Text</dataType>
+        <description>Category of the product most recently fit-checked</description>
+        <developerName>last_product_category</developerName>
+        <includeInPrompt>false</includeInPrompt>
+        <label>Last Product Category</label>
+        <visibility>Internal</visibility>
+    </conversationVariables>
+    <conversationVariables>
+        <dataType>Text</dataType>
+        <description>The next topic to be visited</description>
+        <developerName>AgentScriptInternal_next_topic</developerName>
+        <includeInPrompt>false</includeInPrompt>
+        <label>Next Topic</label>
+        <visibility>Internal</visibility>
+    </conversationVariables>
+    <conversationVariables>
+        <dataType>Number</dataType>
+        <description>Room width (X axis) in feet, 0 until captured</description>
+        <developerName>room_width_ft</developerName>
+        <includeInPrompt>false</includeInPrompt>
+        <label>Room Width Ft</label>
+        <visibility>Internal</visibility>
+    </conversationVariables>
+    <conversationVariables>
+        <dataType>Text</dataType>
+        <description>SKU that fitting alternatives were last searched for</description>
+        <developerName>alternatives_for_sku</developerName>
+        <includeInPrompt>false</includeInPrompt>
+        <label>Alternatives For Sku</label>
+        <visibility>Internal</visibility>
+    </conversationVariables>
+    <conversationVariables>
+        <dataType>Number</dataType>
+        <description>Current estimated total cost of all placed items in the room</description>
+        <developerName>room_total_cost</developerName>
+        <includeInPrompt>false</includeInPrompt>
+        <label>Room Total Cost</label>
+        <visibility>Internal</visibility>
+    </conversationVariables>
+    <conversationVariables>
+        <dataType>Number</dataType>
+        <description>Minimum clearance in inches from the most recent fit check</description>
+        <developerName>last_min_clearance_in</developerName>
+        <includeInPrompt>false</includeInPrompt>
+        <label>Last Min Clearance In</label>
+        <visibility>Internal</visibility>
+    </conversationVariables>
+    <conversationVariables>
+        <dataType>Number</dataType>
+        <description>Ceiling height in feet, defaults to 9</description>
+        <developerName>ceiling_height_ft</developerName>
+        <includeInPrompt>false</includeInPrompt>
+        <label>Ceiling Height Ft</label>
+        <visibility>Internal</visibility>
+    </conversationVariables>
+    <conversationVariables>
+        <dataType>Number</dataType>
+        <description>Minimum recommended walkway clearance in inches, defaults to 30</description>
+        <developerName>walkway_buffer_in</developerName>
+        <includeInPrompt>false</includeInPrompt>
+        <label>Walkway Buffer In</label>
+        <visibility>Internal</visibility>
+    </conversationVariables>
+    <conversationVariables>
+        <dataType>Boolean</dataType>
+        <description>Runtime condition evaluation for if statements</description>
+        <developerName>AgentScriptInternal_condition_1</developerName>
+        <includeInPrompt>false</includeInPrompt>
+        <label>Runtime Condition 1</label>
+        <visibility>Internal</visibility>
+    </conversationVariables>
+    <defaultStdObjForContactIdFltrEnabled>false</defaultStdObjForContactIdFltrEnabled>
+    <entryDialog>Welcome</entryDialog>
+    <intentDisambiguationEnabled>false</intentDisambiguationEnabled>
+    <intentV3Enabled>false</intentV3Enabled>
+    <isScriptCompatibleAgent>true</isScriptCompatibleAgent>
+    <knowledgeActionEnabled>false</knowledgeActionEnabled>
+    <knowledgeFallbackEnabled>false</knowledgeFallbackEnabled>
+    <smallTalkEnabled>false</smallTalkEnabled>
+    <staticPromptsEnabled>false</staticPromptsEnabled>
+    <stopRecPrompts>false</stopRecPrompts>
+    <stopWelcomePrompts>false</stopWelcomePrompts>
+    <surfacesEnabled>false</surfacesEnabled>
+    <toneType>Casual</toneType>
+</BotVersion>

@@ -1,0 +1,42 @@
+{
+  "required" : [ ],
+  "unevaluatedProperties" : false,
+  "properties" : {
+    "category" : {
+      "title" : "Category",
+      "description" : "Sofa, Sectional, Armchair, Coffee Table, TV Stand, Rug, Dining Table or Bookshelf",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    },
+    "excludeSku" : {
+      "title" : "Exclude Sku",
+      "description" : "Optional SKU to leave out, such as the item that did not fit",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    },
+    "maxPrice" : {
+      "title" : "Max Price",
+      "description" : "Optional maximum price per item",
+      "lightning:type" : "lightning__numberType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    },
+    "roomId" : {
+      "title" : "Room Id",
+      "description" : "Saved room Id",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    },
+    "style" : {
+      "title" : "Style",
+      "description" : "Optional style: Modern, Mid-Century, Minimalist, Industrial or Scandinavian",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    }
+  },
+  "lightning:type" : "lightning__objectType"
+}

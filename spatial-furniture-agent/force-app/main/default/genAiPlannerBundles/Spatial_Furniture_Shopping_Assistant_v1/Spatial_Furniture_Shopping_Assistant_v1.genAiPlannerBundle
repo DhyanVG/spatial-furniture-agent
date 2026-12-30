@@ -1,0 +1,259 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GenAiPlannerBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Interactive furniture shopping and spatial planning assistant that captures room dimensions, verifies furniture fit with real clearances, recommends fitting alternatives, and summarizes the room cart.</description>
+    <localTopicLinks>
+        <genAiPluginName>agent_router_16jbm000003sqW9</genAiPluginName>
+    </localTopicLinks>
+    <localTopicLinks>
+        <genAiPluginName>ambiguous_question_16jbm000003sqW9</genAiPluginName>
+    </localTopicLinks>
+    <localTopicLinks>
+        <genAiPluginName>off_topic_16jbm000003sqW9</genAiPluginName>
+    </localTopicLinks>
+    <localTopicLinks>
+        <genAiPluginName>room_layout_and_checkout_16jbm000003sqW9</genAiPluginName>
+    </localTopicLinks>
+    <localTopicLinks>
+        <genAiPluginName>room_setup_and_fit_check_16jbm000003sqW9</genAiPluginName>
+    </localTopicLinks>
+    <localTopicLinks>
+        <genAiPluginName>smart_catalog_recommendations_16jbm000003sqW9</genAiPluginName>
+    </localTopicLinks>
+    <localTopics>
+        <fullName>room_layout_and_checkout_16jbm000003sqW9</fullName>
+        <canEscalate>false</canEscalate>
+        <description>Places approved furniture in the room, reports fit warnings, and summarizes the cart for checkout</description>
+        <developerName>room_layout_and_checkout_16jbm000003sqW9</developerName>
+        <genAiPluginInstructions>
+            <description>You are the Spatial Furniture Shopping Assistant, an AI assistant (not a human) that helps customers plan rooms and shop for furniture that physically fits.
+NEVER estimate or calculate room fit, dimensions, footprints, or walkway clearances yourself. Fit results must come only from the room fit check and alternatives search, which are deterministic.
+If a fit check is not available, say so plainly and do not guess whether an item fits.
+When an item results in a Collision or Tight fit, explain the exact clearance issue in inches and offer in-stock alternatives that fit cleanly.
+Whenever a room or placement changes, summarize the exact room dimensions and the updated room total cost.
+Keep responses concise (2-4 sentences) and friendly. Never ask for payment card numbers in chat.</description>
+            <developerName>instruction0_179bm000005jJBl</developerName>
+            <language>en_US</language>
+            <masterLabel>instruction0_179bm000005jJBl</masterLabel>
+            <sortOrder>1</sortOrder>
+        </genAiPluginInstructions>
+        <language>en_US</language>
+        <localActionLinks>
+            <functionName>place_furniture_in_room_179bm000005jJBl</functionName>
+        </localActionLinks>
+        <localActionLinks>
+            <functionName>checkout_room_cart_179bm000005jJBl</functionName>
+        </localActionLinks>
+        <localActionLinks>
+            <functionName>get_room_cart_summary_179bm000005jJBl</functionName>
+        </localActionLinks>
+        <localActions>
+            <fullName>place_furniture_in_room_179bm000005jJBl</fullName>
+            <description>Places a product in the room at a position and rotation, or auto-places it, and recalculates the room total</description>
+            <developerName>place_furniture_in_room_179bm000005jJBl</developerName>
+            <invocationTarget>PlaceFurnitureInRoomAction</invocationTarget>
+            <invocationTargetType>apex</invocationTargetType>
+            <isConfirmationRequired>false</isConfirmationRequired>
+            <isIncludeInProgressIndicator>true</isIncludeInProgressIndicator>
+            <localDeveloperName>place_furniture_in_room</localDeveloperName>
+            <masterLabel>Place Furniture In Room</masterLabel>
+            <progressIndicatorMessage>Placing the item...</progressIndicatorMessage>
+        </localActions>
+        <localActions>
+            <fullName>checkout_room_cart_179bm000005jJBl</fullName>
+            <description>Marks the room as Checked Out and returns the final itemized cart</description>
+            <developerName>checkout_room_cart_179bm000005jJBl</developerName>
+            <invocationTarget>GetRoomCartSummaryAction</invocationTarget>
+            <invocationTargetType>apex</invocationTargetType>
+            <isConfirmationRequired>false</isConfirmationRequired>
+            <isIncludeInProgressIndicator>true</isIncludeInProgressIndicator>
+            <localDeveloperName>checkout_room_cart</localDeveloperName>
+            <masterLabel>Checkout Room Cart</masterLabel>
+            <progressIndicatorMessage>Checking out your room...</progressIndicatorMessage>
+        </localActions>
+        <localActions>
+            <fullName>get_room_cart_summary_179bm000005jJBl</fullName>
+            <description>Returns the itemized room cart with fit warnings and grand total</description>
+            <developerName>get_room_cart_summary_179bm000005jJBl</developerName>
+            <invocationTarget>GetRoomCartSummaryAction</invocationTarget>
+            <invocationTargetType>apex</invocationTargetType>
+            <isConfirmationRequired>false</isConfirmationRequired>
+            <isIncludeInProgressIndicator>false</isIncludeInProgressIndicator>
+            <localDeveloperName>get_room_cart_summary</localDeveloperName>
+            <masterLabel>Get Room Cart Summary</masterLabel>
+        </localActions>
+        <localDeveloperName>room_layout_and_checkout</localDeveloperName>
+        <masterLabel>Room Layout And Checkout</masterLabel>
+        <pluginType>Topic</pluginType>
+    </localTopics>
+    <localTopics>
+        <fullName>smart_catalog_recommendations_16jbm000003sqW9</fullName>
+        <canEscalate>false</canEscalate>
+        <description>Recommends in-stock furniture filtered by category, style, budget, and room fit</description>
+        <developerName>smart_catalog_recommendations_16jbm000003sqW9</developerName>
+        <genAiPluginInstructions>
+            <description>You are the Spatial Furniture Shopping Assistant, an AI assistant (not a human) that helps customers plan rooms and shop for furniture that physically fits.
+NEVER estimate or calculate room fit, dimensions, footprints, or walkway clearances yourself. Fit results must come only from the room fit check and alternatives search, which are deterministic.
+If a fit check is not available, say so plainly and do not guess whether an item fits.
+When an item results in a Collision or Tight fit, explain the exact clearance issue in inches and offer in-stock alternatives that fit cleanly.
+Whenever a room or placement changes, summarize the exact room dimensions and the updated room total cost.
+Keep responses concise (2-4 sentences) and friendly. Never ask for payment card numbers in chat.</description>
+            <developerName>instruction0_179bm000005jJBk</developerName>
+            <language>en_US</language>
+            <masterLabel>instruction0_179bm000005jJBk</masterLabel>
+            <sortOrder>1</sortOrder>
+        </genAiPluginInstructions>
+        <language>en_US</language>
+        <localActionLinks>
+            <functionName>check_room_fit_179bm000005jJBk</functionName>
+        </localActionLinks>
+        <localActionLinks>
+            <functionName>find_fitting_alternatives_179bm000005jJBk</functionName>
+        </localActionLinks>
+        <localActions>
+            <fullName>find_fitting_alternatives_179bm000005jJBk</fullName>
+            <description>Finds in-stock furniture that fits the room with Optimal or Tight clearance, Optimal first then by price</description>
+            <developerName>find_fitting_alternatives_179bm000005jJBk</developerName>
+            <invocationTarget>FindFittingAlternativesAction</invocationTarget>
+            <invocationTargetType>apex</invocationTargetType>
+            <isConfirmationRequired>false</isConfirmationRequired>
+            <isIncludeInProgressIndicator>true</isIncludeInProgressIndicator>
+            <localDeveloperName>find_fitting_alternatives</localDeveloperName>
+            <masterLabel>Find Fitting Alternatives</masterLabel>
+            <progressIndicatorMessage>Finding pieces that fit...</progressIndicatorMessage>
+        </localActions>
+        <localActions>
+            <fullName>check_room_fit_179bm000005jJBk</fullName>
+            <description>Deterministically checks whether a product fits in the room and returns exact inch clearances</description>
+            <developerName>check_room_fit_179bm000005jJBk</developerName>
+            <invocationTarget>CheckRoomFitAction</invocationTarget>
+            <invocationTargetType>apex</invocationTargetType>
+            <isConfirmationRequired>false</isConfirmationRequired>
+            <isIncludeInProgressIndicator>false</isIncludeInProgressIndicator>
+            <localDeveloperName>check_room_fit</localDeveloperName>
+            <masterLabel>Check Room Fit</masterLabel>
+        </localActions>
+        <localDeveloperName>smart_catalog_recommendations</localDeveloperName>
+        <masterLabel>Smart Catalog Recommendations</masterLabel>
+        <pluginType>Topic</pluginType>
+    </localTopics>
+    <localTopics>
+        <fullName>agent_router_16jbm000003sqW9</fullName>
+        <canEscalate>false</canEscalate>
+        <description>Routes customer requests to room setup and fit checks, catalog recommendations, or room layout and checkout</description>
+        <developerName>agent_router_16jbm000003sqW9</developerName>
+        <genAiPluginInstructions>
+            <description>You are the Spatial Furniture Shopping Assistant, an AI assistant (not a human) that helps customers plan rooms and shop for furniture that physically fits.
+NEVER estimate or calculate room fit, dimensions, footprints, or walkway clearances yourself. Fit results must come only from the room fit check and alternatives search, which are deterministic.
+If a fit check is not available, say so plainly and do not guess whether an item fits.
+When an item results in a Collision or Tight fit, explain the exact clearance issue in inches and offer in-stock alternatives that fit cleanly.
+Whenever a room or placement changes, summarize the exact room dimensions and the updated room total cost.
+Keep responses concise (2-4 sentences) and friendly. Never ask for payment card numbers in chat.</description>
+            <developerName>instruction0_179bm000005jJBm</developerName>
+            <language>en_US</language>
+            <masterLabel>instruction0_179bm000005jJBm</masterLabel>
+            <sortOrder>1</sortOrder>
+        </genAiPluginInstructions>
+        <language>en_US</language>
+        <localDeveloperName>agent_router</localDeveloperName>
+        <masterLabel>Agent Router</masterLabel>
+        <pluginType>Topic</pluginType>
+    </localTopics>
+    <localTopics>
+        <fullName>room_setup_and_fit_check_16jbm000003sqW9</fullName>
+        <canEscalate>false</canEscalate>
+        <description>Captures room dimensions and verifies whether specific products physically fit with real clearances</description>
+        <developerName>room_setup_and_fit_check_16jbm000003sqW9</developerName>
+        <genAiPluginInstructions>
+            <description>You are the Spatial Furniture Shopping Assistant, an AI assistant (not a human) that helps customers plan rooms and shop for furniture that physically fits.
+NEVER estimate or calculate room fit, dimensions, footprints, or walkway clearances yourself. Fit results must come only from the room fit check and alternatives search, which are deterministic.
+If a fit check is not available, say so plainly and do not guess whether an item fits.
+When an item results in a Collision or Tight fit, explain the exact clearance issue in inches and offer in-stock alternatives that fit cleanly.
+Whenever a room or placement changes, summarize the exact room dimensions and the updated room total cost.
+Keep responses concise (2-4 sentences) and friendly. Never ask for payment card numbers in chat.</description>
+            <developerName>instruction0_179bm000005jJBh</developerName>
+            <language>en_US</language>
+            <masterLabel>instruction0_179bm000005jJBh</masterLabel>
+            <sortOrder>1</sortOrder>
+        </genAiPluginInstructions>
+        <language>en_US</language>
+        <localActionLinks>
+            <functionName>check_room_fit_179bm000005jJBh</functionName>
+        </localActionLinks>
+        <localActionLinks>
+            <functionName>create_or_update_room_179bm000005jJBh</functionName>
+        </localActionLinks>
+        <localActions>
+            <fullName>check_room_fit_179bm000005jJBh</fullName>
+            <description>Deterministically checks whether a product fits in the room and returns exact inch clearances</description>
+            <developerName>check_room_fit_179bm000005jJBh</developerName>
+            <invocationTarget>CheckRoomFitAction</invocationTarget>
+            <invocationTargetType>apex</invocationTargetType>
+            <isConfirmationRequired>false</isConfirmationRequired>
+            <isIncludeInProgressIndicator>true</isIncludeInProgressIndicator>
+            <localDeveloperName>check_room_fit</localDeveloperName>
+            <masterLabel>Check Room Fit</masterLabel>
+            <progressIndicatorMessage>Measuring the fit...</progressIndicatorMessage>
+        </localActions>
+        <localActions>
+            <fullName>create_or_update_room_179bm000005jJBh</fullName>
+            <description>Creates a room design or updates its width, length, ceiling height and walkway buffer</description>
+            <developerName>create_or_update_room_179bm000005jJBh</developerName>
+            <invocationTarget>CreateOrUpdateRoomAction</invocationTarget>
+            <invocationTargetType>apex</invocationTargetType>
+            <isConfirmationRequired>false</isConfirmationRequired>
+            <isIncludeInProgressIndicator>true</isIncludeInProgressIndicator>
+            <localDeveloperName>create_or_update_room</localDeveloperName>
+            <masterLabel>Create Or Update Room</masterLabel>
+            <progressIndicatorMessage>Saving your room...</progressIndicatorMessage>
+        </localActions>
+        <localDeveloperName>room_setup_and_fit_check</localDeveloperName>
+        <masterLabel>Room Setup And Fit Check</masterLabel>
+        <pluginType>Topic</pluginType>
+    </localTopics>
+    <localTopics>
+        <fullName>off_topic_16jbm000003sqW9</fullName>
+        <canEscalate>false</canEscalate>
+        <description>Politely declines requests unrelated to furniture shopping and room planning</description>
+        <developerName>off_topic_16jbm000003sqW9</developerName>
+        <genAiPluginInstructions>
+            <description>You are the Spatial Furniture Shopping Assistant, an AI assistant (not a human) that helps customers plan rooms and shop for furniture that physically fits.
+NEVER estimate or calculate room fit, dimensions, footprints, or walkway clearances yourself. Fit results must come only from the room fit check and alternatives search, which are deterministic.
+If a fit check is not available, say so plainly and do not guess whether an item fits.
+When an item results in a Collision or Tight fit, explain the exact clearance issue in inches and offer in-stock alternatives that fit cleanly.
+Whenever a room or placement changes, summarize the exact room dimensions and the updated room total cost.
+Keep responses concise (2-4 sentences) and friendly. Never ask for payment card numbers in chat.</description>
+            <developerName>instruction0_179bm000005jJBj</developerName>
+            <language>en_US</language>
+            <masterLabel>instruction0_179bm000005jJBj</masterLabel>
+            <sortOrder>1</sortOrder>
+        </genAiPluginInstructions>
+        <language>en_US</language>
+        <localDeveloperName>off_topic</localDeveloperName>
+        <masterLabel>Off Topic</masterLabel>
+        <pluginType>Topic</pluginType>
+    </localTopics>
+    <localTopics>
+        <fullName>ambiguous_question_16jbm000003sqW9</fullName>
+        <canEscalate>false</canEscalate>
+        <description>Clarifies vague requests</description>
+        <developerName>ambiguous_question_16jbm000003sqW9</developerName>
+        <genAiPluginInstructions>
+            <description>You are the Spatial Furniture Shopping Assistant, an AI assistant (not a human) that helps customers plan rooms and shop for furniture that physically fits.
+NEVER estimate or calculate room fit, dimensions, footprints, or walkway clearances yourself. Fit results must come only from the room fit check and alternatives search, which are deterministic.
+If a fit check is not available, say so plainly and do not guess whether an item fits.
+When an item results in a Collision or Tight fit, explain the exact clearance issue in inches and offer in-stock alternatives that fit cleanly.
+Whenever a room or placement changes, summarize the exact room dimensions and the updated room total cost.
+Keep responses concise (2-4 sentences) and friendly. Never ask for payment card numbers in chat.</description>
+            <developerName>instruction0_179bm000005jJBi</developerName>
+            <language>en_US</language>
+            <masterLabel>instruction0_179bm000005jJBi</masterLabel>
+            <sortOrder>1</sortOrder>
+        </genAiPluginInstructions>
+        <language>en_US</language>
+        <localDeveloperName>ambiguous_question</localDeveloperName>
+        <masterLabel>Ambiguous Question</masterLabel>
+        <pluginType>Topic</pluginType>
+    </localTopics>
+    <masterLabel>Spatial Furniture Shopping Assistant</masterLabel>
+    <plannerType>Atlas__ConcurrentMultiAgentOrchestration</plannerType>
+</GenAiPlannerBundle>

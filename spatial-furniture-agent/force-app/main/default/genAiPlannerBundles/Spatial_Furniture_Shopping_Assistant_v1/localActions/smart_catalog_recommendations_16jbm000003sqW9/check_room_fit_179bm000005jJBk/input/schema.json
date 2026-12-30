@@ -1,0 +1,49 @@
+{
+  "required" : [ ],
+  "unevaluatedProperties" : false,
+  "properties" : {
+    "posXFt" : {
+      "title" : "Pos XFt",
+      "description" : "Optional center X position in feet",
+      "lightning:type" : "lightning__numberType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    },
+    "posZFt" : {
+      "title" : "Pos ZFt",
+      "description" : "Optional center Z position in feet",
+      "lightning:type" : "lightning__numberType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    },
+    "productName" : {
+      "title" : "Product Name",
+      "description" : "Exact product name when the SKU is unknown",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    },
+    "productSku" : {
+      "title" : "Product Sku",
+      "description" : "Product SKU",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    },
+    "roomId" : {
+      "title" : "Room Id",
+      "description" : "Saved room Id",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    },
+    "rotationDeg" : {
+      "title" : "Rotation Deg",
+      "description" : "Optional rotation: 0, 90, 180 or 270",
+      "lightning:type" : "lightning__numberType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    }
+  },
+  "lightning:type" : "lightning__objectType"
+}

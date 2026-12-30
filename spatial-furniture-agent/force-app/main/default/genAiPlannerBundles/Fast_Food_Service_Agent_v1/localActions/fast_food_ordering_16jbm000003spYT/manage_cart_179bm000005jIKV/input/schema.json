@@ -1,0 +1,56 @@
+{
+  "required" : [ "action" ],
+  "unevaluatedProperties" : false,
+  "properties" : {
+    "action" : {
+      "title" : "Action",
+      "description" : "Cart operation: add, remove, update, clear, or summary.",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    },
+    "customizations" : {
+      "title" : "Customizations",
+      "description" : "Ingredient customizations exactly as the customer stated, for example no Dill Pickles, no onions.",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    },
+    "itemName" : {
+      "title" : "Item Name",
+      "description" : "Item name exactly as returned by the menu search, for example Big Mac. Required for add, remove, and update.",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    },
+    "quantity" : {
+      "title" : "Quantity",
+      "description" : "Units to add or remove, or the new quantity for update. Defaults to 1.",
+      "lightning:type" : "lightning__integerType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    },
+    "restaurant" : {
+      "title" : "Restaurant",
+      "description" : "Restaurant exactly as returned by the menu search, for example McDonald's.",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    },
+    "sessionKey" : {
+      "title" : "Session Key",
+      "description" : "Chat session that owns the cart. Set automatically.",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    },
+    "unitPrice" : {
+      "title" : "Unit Price",
+      "description" : "Menu price of one unit from the menu search. The live menu price is always applied.",
+      "lightning:type" : "lightning__numberType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    }
+  },
+  "lightning:type" : "lightning__objectType"
+}

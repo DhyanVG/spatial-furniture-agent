@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Category__c</fullName>
+    <label>Category</label>
+    <required>true</required>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Sofa</fullName>
+                <default>false</default>
+                <label>Sofa</label>
+            </value>
+            <value>
+                <fullName>Sectional</fullName>
+                <default>false</default>
+                <label>Sectional</label>
+            </value>
+            <value>
+                <fullName>Armchair</fullName>
+                <default>false</default>
+                <label>Armchair</label>
+            </value>
+            <value>
+                <fullName>Coffee Table</fullName>
+                <default>false</default>
+                <label>Coffee Table</label>
+            </value>
+            <value>
+                <fullName>TV Stand</fullName>
+                <default>false</default>
+                <label>TV Stand</label>
+            </value>
+            <value>
+                <fullName>Rug</fullName>
+                <default>false</default>
+                <label>Rug</label>
+            </value>
+            <value>
+                <fullName>Dining Table</fullName>
+                <default>false</default>
+                <label>Dining Table</label>
+            </value>
+            <value>
+                <fullName>Bookshelf</fullName>
+                <default>false</default>
+                <label>Bookshelf</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

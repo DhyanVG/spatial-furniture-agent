@@ -1,0 +1,49 @@
+{
+  "required" : [ ],
+  "unevaluatedProperties" : false,
+  "properties" : {
+    "ceilingHeightFt" : {
+      "title" : "Ceiling Height Ft",
+      "description" : "Ceiling height in feet; defaults to 9",
+      "lightning:type" : "lightning__numberType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    },
+    "roomId" : {
+      "title" : "Room Id",
+      "description" : "Existing room Id to update; empty to create a new room",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    },
+    "roomLengthFt" : {
+      "title" : "Room Length Ft",
+      "description" : "Room length in feet",
+      "lightning:type" : "lightning__numberType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    },
+    "roomName" : {
+      "title" : "Room Name",
+      "description" : "Room name, for example Main Living Room",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    },
+    "roomWidthFt" : {
+      "title" : "Room Width Ft",
+      "description" : "Room width in feet",
+      "lightning:type" : "lightning__numberType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    },
+    "walkwayBufferIn" : {
+      "title" : "Walkway Buffer In",
+      "description" : "Minimum walkway clearance in inches; defaults to 30",
+      "lightning:type" : "lightning__numberType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    }
+  },
+  "lightning:type" : "lightning__objectType"
+}

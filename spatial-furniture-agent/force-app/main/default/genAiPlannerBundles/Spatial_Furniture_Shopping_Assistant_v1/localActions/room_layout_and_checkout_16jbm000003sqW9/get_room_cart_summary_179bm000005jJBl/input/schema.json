@@ -1,0 +1,21 @@
+{
+  "required" : [ "roomId" ],
+  "unevaluatedProperties" : false,
+  "properties" : {
+    "markAsCheckedOut" : {
+      "title" : "Mark As Checked Out",
+      "description" : "Must be false for a review",
+      "lightning:type" : "lightning__booleanType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    },
+    "roomId" : {
+      "title" : "Room Id",
+      "description" : "Saved room Id",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    }
+  },
+  "lightning:type" : "lightning__objectType"
+}

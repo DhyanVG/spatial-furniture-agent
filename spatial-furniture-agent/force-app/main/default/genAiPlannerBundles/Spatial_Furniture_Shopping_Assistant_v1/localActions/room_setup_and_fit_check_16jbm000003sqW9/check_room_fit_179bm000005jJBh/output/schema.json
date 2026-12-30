@@ -1,0 +1,70 @@
+{
+  "unevaluatedProperties" : false,
+  "properties" : {
+    "detailedReport" : {
+      "title" : "Detailed Report",
+      "description" : "Clearance breakdown for each wall, the ceiling and the nearest furniture",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isDisplayable" : false,
+      "copilotAction:isUsedByPlanner" : true
+    },
+    "effectiveDepthFt" : {
+      "title" : "Effective Depth Ft",
+      "description" : "Footprint depth in feet after rotation",
+      "lightning:type" : "lightning__numberType",
+      "lightning:isPII" : false,
+      "copilotAction:isDisplayable" : false,
+      "copilotAction:isUsedByPlanner" : true
+    },
+    "effectiveWidthFt" : {
+      "title" : "Effective Width Ft",
+      "description" : "Footprint width in feet after rotation",
+      "lightning:type" : "lightning__numberType",
+      "lightning:isPII" : false,
+      "copilotAction:isDisplayable" : false,
+      "copilotAction:isUsedByPlanner" : true
+    },
+    "fits" : {
+      "title" : "Fits",
+      "description" : "True when the product fits without collisions",
+      "lightning:type" : "lightning__booleanType",
+      "lightning:isPII" : false,
+      "copilotAction:isDisplayable" : false,
+      "copilotAction:isUsedByPlanner" : true
+    },
+    "fitStatus" : {
+      "title" : "Fit Status",
+      "description" : "Optimal, Tight or Collision",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isDisplayable" : false,
+      "copilotAction:isUsedByPlanner" : true
+    },
+    "minClearanceIn" : {
+      "title" : "Min Clearance In",
+      "description" : "Minimum clearance in inches; negative means overlap",
+      "lightning:type" : "lightning__numberType",
+      "lightning:isPII" : false,
+      "copilotAction:isDisplayable" : false,
+      "copilotAction:isUsedByPlanner" : true
+    },
+    "productCategory" : {
+      "title" : "Product Category",
+      "description" : "Category of the evaluated product",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isDisplayable" : false,
+      "copilotAction:isUsedByPlanner" : true
+    },
+    "productSku" : {
+      "title" : "Product Sku",
+      "description" : "SKU that was evaluated",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isDisplayable" : false,
+      "copilotAction:isUsedByPlanner" : true
+    }
+  },
+  "lightning:type" : "lightning__objectType"
+}
